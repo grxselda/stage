@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STAGE | Broadway Performance - Produksi Media UI</title>
+    <meta name="description" content="STAGE - Peminatan Broadway Performance dari Jurusan Produksi Media Universitas Indonesia">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='45' fill='%238B0000'/><path d='M30 35 Q50 25 70 35 Q50 45 30 35' fill='%23D4AF37'/><path d='M30 65 Q50 75 70 65 Q50 55 30 65' fill='%23D4AF37'/></svg>">
+    
+    <style>
+        :root {
+            --primary: #8B0000;
+            --primary-light: #A52A2A;
+            --secondary: #D4AF37;
+            --accent: #F7E7CE;
+            --bg-dark: #0D0D0D;
+            --bg-card: #1A1A1A;
+            --bg-card-hover: #252525;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B8B8B8;
+            --text-muted: #666666;
+            --gradient-curtain: linear-gradient(135deg, #8B0000 0%, #5C0000 50%, #3D0000 100%);
+            --gradient-gold: linear-gradient(135deg, #D4AF37 0%, #FFD700 50%, #D4AF37 100%);
+            --shadow-glow: 0 0 40px rgba(212, 175, 55, 0.3);
+            --shadow-card: 0 10px 40px rgba(0, 0, 0, 0.4);
+            --transition-fast: 200ms ease;
+            --transition-medium: 400ms ease-out;
+            --transition-slow: 600ms ease-out;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        ::selection {
+            background: var(--secondary);
+            color: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-light);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Crimson Text', Georgia, serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all var(--transition-medium);
+        }
+
+        .nav.scrolled {
+            background: rgba(13, 13, 13, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .nav-logo svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .nav-logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            transition: color var(--transition-fast);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width var(--transition-medium);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--secondary);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .nav-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: all var(--transition-fast);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=1920&q=80') center/cover no-repeat;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(13, 13, 13, 0.7) 0%, rgba(13, 13, 13, 0.9) 100%);
+        }
+
+        .hero-curtain-left,
+        .hero-curtain-right {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            background: var(--gradient-curtain);
+            z-index: 2;
+        }
+
+        .hero-curtain-left {
+            left: 0;
+            transform: translateX(0);
+            animation: curtainLeft 2s ease-out 0.5s forwards;
+        }
+
+        .hero-curtain-right {
+            right: 0;
+            transform: translateX(0);
+            animation: curtainRight 2s ease-out 0.5s forwards;
+        }
+
+        @keyframes curtainLeft {
+            to { transform: translateX(-100%); }
+        }
+
+        @keyframes curtainRight {
+            to { transform: translateX(100%); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            padding: 0 24px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--secondary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--secondary);
+            margin-bottom: 24px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 2s forwards;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 700;
+            letter-spacing: 20px;
+            margin-bottom: 16px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 2.2s forwards;
+        }
+
+        .hero-title span {
+            display: inline-block;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 2.4s forwards;
+        }
+
+        .hero-tagline {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(0.8rem, 1.5vw, 1rem);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 2.6s forwards;
+        }
+
+        .hero-tagline::before,
+        .hero-tagline::after {
+            content: '✦';
+            margin: 0 16px;
+            color: var(--secondary);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 3s forwards;
+        }
+
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(10px); }
+            60% { transform: translateY(5px); }
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--secondary);
+            margin-bottom: 16px;
+        }
+
+        .section-label::before,
+        .section-label::after {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--secondary);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-card) 50%, var(--bg-dark) 100%);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px solid var(--secondary);
+            border-radius: 8px;
+            z-index: -1;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 24px;
+        }
+
+        .about-content h2 span {
+            color: var(--secondary);
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--secondary);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+
+        /* Curriculum Section */
+        .curriculum {
+            background: var(--bg-card);
+            position: relative;
+        }
+
+        .curriculum::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(180deg, var(--bg-dark) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .curriculum-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .course-card {
+            background: var(--bg-dark);
+            border-radius: 12px;
+            padding: 32px;
+            position: relative;
+            overflow: hidden;
+            transition: all var(--transition-medium);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-medium);
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-glow);
+            border-color: rgba(212, 175, 55, 0.2);
+        }
+
+        .course-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .course-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(139, 0, 0, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .course-icon svg {
+            width: 28px;
+            height: 28px;
+            color: var(--secondary);
+        }
+
+        .course-category {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+
+        .course-title {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .course-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .course-credits {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .course-semester {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Faculty Section */
+        .faculty {
+            background: var(--bg-dark);
+        }
+
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .faculty-card {
+            text-align: center;
+            padding: 40px 24px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            transition: all var(--transition-medium);
+        }
+
+        .faculty-card:hover {
+            transform: translateY(-4px);
+            background: var(--bg-card-hover);
+        }
+
+        .faculty-image {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 24px;
+            border-radius: 50%;
+            padding: 4px;
+            background: var(--gradient-gold);
+        }
+
+        .faculty-image img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .faculty-name {
+            font-size: 1.4rem;
+            margin-bottom: 4px;
+        }
+
+        .faculty-role {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--secondary);
+            margin-bottom: 16px;
+        }
+
+        .faculty-bio {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Facilities Section */
+        .facilities {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-card) 100%);
+        }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .facility-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+            cursor: pointer;
+        }
+
+        .facility-card:first-child {
+            grid-column: span 2;
+            aspect-ratio: 21/9;
+        }
+
+        .facility-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .facility-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .facility-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.9) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 32px;
+        }
+
+        .facility-title {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+
+        .facility-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: var(--bg-card);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials::before,
+        .testimonials::after {
+            content: '"';
+            position: absolute;
+            font-family: 'Playfair Display', serif;
+            font-size: 20rem;
+            color: rgba(139, 0, 0, 0.1);
+            line-height: 1;
+        }
+
+        .testimonials::before {
+            top: -40px;
+            left: 5%;
+        }
+
+        .testimonials::after {
+            bottom: -120px;
+            right: 5%;
+        }
+
+        .testimonials-carousel {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial-item {
+            text-align: center;
+            padding: 0 40px;
+            display: none;
+        }
+
+        .testimonial-item.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .testimonial-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 32px;
+            color: var(--text-primary);
+        }
+
+        .testimonial-author {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .testimonial-author-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .testimonial-author-role {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .testimonial-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 40px;
+        }
+
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .testimonial-dot.active {
+            background: var(--secondary);
+            transform: scale(1.2);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: var(--gradient-curtain);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1514306191717-452ec28c7814?w=1920&q=80') center/cover no-repeat;
+            opacity: 0.1;
+        }
+
+        .cta-content {
+            position: relative;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 16px;
+        }
+
+        .cta-subtitle {
+            font-size: 1.1rem;
+            color: var(--accent);
+            margin-bottom: 40px;
+        }
+
+        .cta-form {
+            display: flex;
+            gap: 16px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .cta-input {
+            flex: 1;
+            padding: 16px 24px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            font-family: 'Crimson Text', serif;
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+        }
+
+        .cta-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .cta-input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .cta-button {
+            padding: 16px 40px;
+            background: var(--secondary);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .cta-button:active {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-dark);
+            padding: 80px 0 40px;
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-gold);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-logo svg {
+            width: 48px;
+            height: 48px;
+        }
+
+        .footer-logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+
+        .footer-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .footer-social a {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+        }
+
+        .footer-social a:hover {
+            background: var(--secondary);
+            color: var(--bg-dark);
+            transform: translateY(-4px);
+        }
+
+        .footer-social svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .footer-column h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            color: var(--secondary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-column a:hover {
+            color: var(--secondary);
+        }
+
+        .footer-bottom {
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-copyright {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .facilities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .facility-card:first-child {
+                grid-column: span 1;
+                aspect-ratio: 16/10;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(13, 13, 13, 0.98);
+                flex-direction: column;
+                padding: 24px;
+                gap: 16px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .nav-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .nav-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            .hero-tagline::before,
+            .hero-tagline::after {
+                display: none;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .stat-item {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                text-align: left;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .cta-form {
+                flex-direction: column;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section {
+                padding: 60px 0;
+            }
+
+            .curriculum-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .faculty-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-quote {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="container nav-inner">
+            <a href="#" class="nav-logo">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="48" stroke="#D4AF37" stroke-width="2" fill="none"/>
+                    <path d="M30 40 Q50 30 70 40 Q50 50 30 40" fill="#D4AF37"/>
+                    <path d="M30 60 Q50 70 70 60 Q50 50 30 60" fill="#D4AF37"/>
+                </svg>
+                <span class="nav-logo-text">STAGE</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" class="active">Tentang</a></li>
+                <li><a href="#curriculum">Kurikulum</a></li>
+                <li><a href="#faculty">Dosen</a></li>
+                <li><a href="#facilities">Fasilitas</a></li>
+                <li><a href="#testimonials">Testimoni</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-curtain-left"></div>
+        <div class="hero-curtain-right"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+                Peminatan Baru 2024
+            </div>
+            <h1 class="hero-title"><span>STAGE</span></h1>
+            <p class="hero-subtitle">Seni Pertunjukan Broadway</p>
+            <p class="hero-tagline">Produksi Media Universitas Indonesia</p>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?w=800&q=80" alt="Broadway Theater Performance">
+                </div>
+                <div class="about-content reveal">
+                    <div class="section-label">
+                        <span>Tentang STAGE</span>
+                    </div>
+                    <h2>Menggali <span>Seni Pertunjukan</span> Kelas Dunia</h2>
+                    <p>STAGE adalah peminatan eksklusif di Jurusan Produksi Media Universitas Indonesia yang didedikasikan untuk seni pertunjukan Broadway. Kami membentuk generasi baru seniman pertunjukan yang menguasai teknik-teknik profesional直接从 Broadway.</p>
+                    <p>Dengan kurikulum yang dirancang oleh para ahli industri dan praktisi Broadway, mahasiswa STAGE akan mendapatkan pengalaman langsung dalam akting, vokal, tari, dan produksi pertunjukan tingkat profesional.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">24</span>
+                            <span class="stat-label">SKS Mata Kuliah</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">8</span>
+                            <span class="stat-label">Dosen Internasional</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Praktik Studio</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Section -->
+    <section class="section curriculum" id="curriculum">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">
+                    <span>Kurikulum</span>
+                </div>
+                <h2 class="section-title">Mata Kuliah Unggulan</h2>
+                <p class="section-subtitle">Kurikulum komprehensif yang mencakup semua aspek pertunjukan Broadway, dari panggung hingga produksi.</p>
+            </div>
+            <div class="curriculum-grid">
+                <div class="course-card reveal">
+                    <div class="course-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                            <line x1="9" y1="9" x2="9.01" y2="9"/>
+                            <line x1="15" y1="9" x2="15.01" y2="9"/>
+                        </svg>
+                    </div>
+                    <span class="course-category">Inti</span>
+                    <h3 class="course-title">Acting for Broadway</h3>
+                    <p class="course-description">Teknik akting profesional Meisner, Stanislavski, dan metode Broadway untuk performa yang autentik dan emosional.</p>
+                    <div class="course-meta">
+                        <span class="course-credits">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                            4 SKS
+                        </span>
+                        <span class="course-semester">Semester 5</span>
+                    </div>
+                </div>
+                <div class="course-card reveal">
+                    <div class="course-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 3v18M3 12h18"/>
+                            <circle cx="12" cy="12" r="9"/>
+                        </svg>
+                    </div>
+                    <span class="course-category">Inti</span>
+                    <h3 class="course-title">Musical Theater Vocal</h3>
+                    <p class="course-description">Teknik vokal Broadway, proyektor suara, dan interpretasi lagu dalam konteks pertunjukan musik.</p>
+                    <div class="course-meta">
+                        <span class="course-credits">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                            4 SKS
+                        </span>
+                        <span class="course-semester">Semester 5</span>
+                    </div>
+                </div>
+                <div class="course-card reveal">
+                    <div class="course-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/>
+                            <line x1="6" y1="1" x2="6" y2="4"/>
+                            <line x1="10" y1="1" x2="10" y2="4"/>
+                            <line x1="14" y1="1" x2="14" y2="4"/>
+                        </svg>
+                    </div>
+                    <span class="course-category">Praktik</span>
+                    <h3 class="course-title">Broadway Choreography</h3>
+                    <p class="course-description">Tarian Broadway ikonik dari revival klasik hingga produksi modern, dengan fokus pada story-telling melalui movement.</p>
+                    <div class="course-meta">
+                        <span class="course-credits">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                            3 SKS
+                        </span>
+                        <span class="course-semester">Semester 6</span>
+                    </div>
+                </div>
+                <div class="course-card reveal">
+                    <div class="course-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                            <line x1="8" y1="21" x2="16" y2="21"/>
+                            <line x1="12" y1="17" x2="12" y2="21"/>
+                        </svg>
+                    </div>
+                    <span class="course-category">Produksi</span>
+                    <h3 class="course-title">Stage Production Design</h3>
+                    <p class="course-description">Desain pencahayaan, set, kostum, dan sound design untuk pertunjukan teater profesional.</p>
+                    <div class="course-meta">
+                        <span class="course-credits">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                            3 SKS
+                        </span>
+                        <span class="course-semester">Semester 6</span>
+                    </div>
+                </div>
+                <div class="course-card reveal">
+                    <div class="course-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                        </svg>
+                    </div>
+                    <span class="course-category">Praktik</span>
+                    <h3 class="course-title">Ensemble Performance</h3>
+                    <p class="course-description">Proyek pertunjukan akhir semester dengan produksi penuh, dari audisi hingga panggung utama.</p>
+                    <div class="course-meta">
+                        <span class="course-credits">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                            4 SKS
+                        </span>
+                        <span class="course-semester">Semester 7</span>
+                    </div>
+                </div>
+                <div class="course-card reveal">
+                    <div class="course-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 20h9"/>
+                            <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                        </svg>
+                    </div>
+                    <span class="course-category">Wajib</span>
+                    <h3 class="course-title">Broadway History & Analysis</h3>
+                    <p class="course-description">Sejarah dan evolusi Broadway dari era黄金时代 hingga kontemporer dengan analisis kritis.</p>
+                    <div class="course-meta">
+                        <span class="course-credits">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+                            2 SKS
+                        </span>
+                        <span class="course-semester">Semester 5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Section -->
+    <section class="section faculty" id="faculty">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">
+                    <span>Dosen</span>
+                </div>
+                <h2 class="section-title">Tim Pengajar</h2>
+                <p class="section-subtitle">Dosen dan mentor dari berbagai latar belakang industri pertunjukan internasional.</p>
+            </div>
+            <div class="faculty-grid">
+                <div class="faculty-card reveal">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&h=300&fit=crop" alt="Dr. Sarah Mitchell">
+                    </div>
+                    <h3 class="faculty-name">Dr. Sarah Mitchell</h3>
+                    <span class="faculty-role">Koordinator STAGE</span>
+                    <p class="faculty-bio">Former Broadway performer dengan pengalaman 15+ tahun di productions like Wicked dan The Phantom of the Opera.</p>
+                </div>
+                <div class="faculty-card reveal">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop" alt="Prof. James Rodriguez">
+                    </div>
+                    <h3 class="faculty-name">Prof. James Rodriguez</h3>
+                    <span class="faculty-role">Vocal Director</span>
+                    <p class="faculty-bio">Vocal coach dari Juilliard School dengan spesialisasi Broadway belting dan speech-level singing.</p>
+                </div>
+                <div class="faculty-card reveal">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&h=300&fit=crop" alt="Anita Wijaya, MFA">
+                    </div>
+                    <h3 class="faculty-name">Anita Wijaya, MFA</h3>
+                    <span class="faculty-role">Choreographer</span>
+                    <p class="faculty-bio">Koreografer bersertifikat dari American Dance Festival, menciptakan choreography untuk West End productions.</p>
+                </div>
+                <div class="faculty-card reveal">
+                    <div class="faculty-image">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop" alt="Michael Chen">
+                    </div>
+                    <h3 class="faculty-name">Michael Chen</h3>
+                    <span class="faculty-role">Production Designer</span>
+                    <p class="faculty-bio">Lighting designer dengan pengalaman di Broadway dan internasional touring productions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="section facilities" id="facilities">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">
+                    <span>Fasilitas</span>
+                </div>
+                <h2 class="section-title">Fasilitas Kelas Dunia</h2>
+                <p class="section-subtitle">Studio dan peralatan profesional yang setara dengan standard Broadway.</p>
+            </div>
+            <div class="facilities-grid">
+                <div class="facility-card reveal">
+                    <img src="https://images.unsplash.com/photo-1507924538820-ede94a04019d?w=1200&q=80" alt="Main Theater">
+                    <div class="facility-overlay">
+                        <h3 class="facility-title">Main Stage Theater</h3>
+                        <p class="facility-description">Teater utama dengan kapasitas 200 penonton, equipped dengan sistem lighting dan sound professional.</p>
+                    </div>
+                </div>
+                <div class="facility-card reveal">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&q=80" alt="Dance Studio">
+                    <div class="facility-overlay">
+                        <h3 class="facility-title">Dance & Rehearsal Studios</h3>
+                        <p class="facility-description">4 studio latihan dengan lantai spring floor, mirrors, dan audio system.</p>
+                    </div>
+                </div>
+                <div class="facility-card reveal">
+                    <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=800&q=80" alt="Vocal Booth">
+                    <div class="facility-overlay">
+                        <h3 class="facility-title">Vocal Recording Booths</h3>
+                        <p class="facility-description">Soundproof vocal booth dengan equipment recording profesional.</p>
+                    </div>
+                </div>
+                <div class="facility-card reveal">
+                    <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=800&q=80" alt="Costume Workshop">
+                    <div class="facility-overlay">
+                        <h3 class="facility-title">Costume & Props Workshop</h3>
+                        <p class="facility-description">Workshop lengkap untuk pembuatan dan penyimpanan kostum serta properti panggung.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">
+                    <span>Testimoni</span>
+                </div>
+                <h2 class="section-title">Kata Mereka</h2>
+                <p class="section-subtitle">Pengalaman dari mahasiswa dan alumni STAGE.</p>
+            </div>
+            <div class="testimonials-carousel reveal">
+                <div class="testimonial-item active">
+                    <blockquote class="testimonial-quote">
+                        "STAGE mengubah cara saya melihat pertunjukan. Kurikulum yang ketat tapi menyenangkan, dan dosan-dosen yang really dedicated membuat saya berkembang pesat sebagai performer."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <span class="testimonial-author-name">Rizky Pratama</span>
+                        <span class="testimonial-author-role">Mahasiswa Angkatan 2022</span>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <blockquote class="testimonial-quote">
+                        "Saya tidak pernah menyangka bisa有机会 belajar langsung dari former Broadway performers. Pengalaman itu invaluable untuk karir saya di industri entertainment."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <span class="testimonial-author-name">Amanda Putri</span>
+                        <span class="testimonial-author-role">Mahasiswa Angkatan 2021</span>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <blockquote class="testimonial-quote">
+                        "Facilitas STAGE sangat professional. Setiap studios equipped dengan equipment industry-standard, giving us real-world experience sejak day one."
+                    </blockquote>
+                    <div class="testimonial-author">
+                        <span class="testimonial-author-name">Budi Santoso</span>
+                        <span class="testimonial-author-role">Mahasiswa Angkatan 2023</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-dots">
+                <button class="testimonial-dot active" data-index="0" aria-label="Testimonial 1"></button>
+                <button class="testimonial-dot" data-index="1" aria-label="Testimonial 2"></button>
+                <button class="testimonial-dot" data-index="2" aria-label="Testimonial 3"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section cta" id="contact">
+        <div class="container">
+            <div class="cta-content reveal">
+                <h2 class="cta-title">Siap Memulai Perjalananmu di Broadway?</h2>
+                <p class="cta-subtitle">Daftarkan emailmu untuk mendapatkan informasi lengkap tentang STAGE dan proses pendaftaran.</p>
+                <form class="cta-form" id="ctaForm">
+                    <input type="email" class="cta-input" placeholder="Masukkan emailmu" required>
+                    <button type="submit" class="cta-button">Daftar Sekarang</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="48" stroke="#D4AF37" stroke-width="2" fill="none"/>
+                            <path d="M30 40 Q50 30 70 40 Q50 50 30 40" fill="#D4AF37"/>
+                            <path d="M30 60 Q50 70 70 60 Q50 50 30 60" fill="#D4AF37"/>
+                        </svg>
+                        <span class="footer-logo-text">STAGE</span>
+                    </div>
+                    <p class="footer-description">STAGE adalah peminatan Broadway Performance dari Jurusan Produksi Media, Fakultas Ilmu Budaya, Universitas Indonesia.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.25 29 29 0 00-.46-5.33z"/>
+                                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Navigasi</h4>
+                    <ul>
+                        <li><a href="#about">Tentang</a></li>
+                        <li><a href="#curriculum">Kurikulum</a></li>
+                        <li><a href="#faculty">Dosen</a></li>
+                        <li><a href="#facilities">Fasilitas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Sumber</h4>
+                    <ul>
+                        <li><a href="#">Brochure</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Kontak</h4>
+                    <ul>
+                        <li><a href="mailto:stage@ui.ac.id">stage@ui.ac.id</a></li>
+                        <li><a href="tel:+62215000000">+62 21 500 0000</a></li>
+                        <li><a href="#">Gedung FIB Lt. 3</a></li>
+                        <li><a href="#">Kampus UI Depok</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">2024 STAGE - Produksi Media UI. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation scroll effect
+            const nav = document.getElementById('nav');
+            const navToggle = document.getElementById('navToggle');
+            const navLinks = document.getElementById('navLinks');
+
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            });
+
+            // Mobile menu toggle
+            navToggle.addEventListener('click', function() {
+                navToggle.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            // Close mobile menu when clicking a link
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function() {
+                    navToggle.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+
+            // Active nav link on scroll
+            const sections = document.querySelectorAll('section[id]');
+            
+            function setActiveNavLink() {
+                const scrollPos = window.scrollY + 200;
+                
+                sections.forEach(section => {
+                    const top = section.offsetTop;
+                    const height = section.offsetHeight;
+                    const id = section.getAttribute('id');
+                    const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+                    
+                    if (link) {
+                        if (scrollPos >= top && scrollPos < top + height) {
+                            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+                            link.classList.add('active');
+                        }
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', setActiveNavLink);
+
+            // Testimonials carousel
+            const testimonialItems = document.querySelectorAll('.testimonial-item');
+            const testimonialDots = document.querySelectorAll('.testimonial-dot');
+            let currentTestimonial = 0;
+            let testimonialInterval;
+
+            function showTestimonial(index) {
+                testimonialItems.forEach(item => item.classList.remove('active'));
+                testimonialDots.forEach(dot => dot.classList.remove('active'));
+                
+                testimonialItems[index].classList.add('active');
+                testimonialDots[index].classList.add('active');
+                currentTestimonial = index;
+            }
+
+            function nextTestimonial() {
+                const next = (currentTestimonial + 1) % testimonialItems.length;
+                showTestimonial(next);
+            }
+
+            function startCarousel() {
+                testimonialInterval = setInterval(nextTestimonial, 5000);
+            }
+
+            function stopCarousel() {
+                clearInterval(testimonialInterval);
+            }
+
+            testimonialDots.forEach((dot, index) => {
+                dot.addEventListener('click', function() {
+                    showTestimonial(index);
+                    stopCarousel();
+                    startCarousel();
+                });
+            });
+
+            startCarousel();
+
+            // Form submission
+            const ctaForm = document.getElementById('ctaForm');
+            
+            ctaForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const input = this.querySelector('input');
+                const button = this.querySelector('button');
+                
+                button.textContent = 'Mengirim...';
+                button.disabled = true;
+                
+                setTimeout(() => {
+                    button.textContent = 'Terdaftar!';
+                    input.value = '';
+                    
+                    setTimeout(() => {
+                        button.textContent = 'Daftar Sekarang';
+                        button.disabled = false;
+                    }, 2000);
+                }, 1500);
+            });
+
+            // Scroll reveal animation
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
